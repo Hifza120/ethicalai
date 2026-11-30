@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F5F0E8;
+    color: #2C3A35;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Georgia', serif;
+    color: #1A4A42;
+  }
+
+  h1 { font-size: 1.75rem; font-weight: 700; }
+  h2 { font-size: 1.375rem; font-weight: 600; }
+  h3 { font-size: 1.125rem; font-weight: 600; }
+
+  input, textarea, select {
+    font-family: 'Inter', system-ui, sans-serif;
+    outline: none;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  a {
+    color: #2E7D6B;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: #1A4A42;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F5F0E8;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C8BCA8;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2E7D6B;
+  }
+
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-forest text-foam px-5 py-2.5 rounded-lg text-sm font-medium
+           hover:bg-sage transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-forest border border-stone px-5 py-2.5
+           rounded-lg text-sm font-medium hover:bg-foam transition-colors duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-terra text-white px-5 py-2.5 rounded-lg text-sm font-medium
+           hover:opacity-90 transition-opacity duration-200;
+  }
+
+  .input-field {
+    @apply w-full bg-white border border-stone rounded-lg px-4 py-2.5
+           text-sm text-ink placeholder:text-stone
+           focus:border-sage focus:ring-1 focus:ring-sage
+           transition-colors duration-200;
+  }
+
+  .card {
+    @apply bg-white border border-stone rounded-xl p-5;
+  }
+
+  .badge-allowed {
+    @apply inline-flex items-center gap-1 text-xs font-medium
+           bg-foam text-forest px-2.5 py-1 rounded-full;
+  }
+
+  .badge-blocked {
+    @apply inline-flex items-center gap-1 text-xs font-medium
+           bg-orange-50 text-terra px-2.5 py-1 rounded-full;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center gap-1 text-xs font-medium
+           bg-amber-50 text-copper px-2.5 py-1 rounded-full;
+  }
+
+  .page-wrapper {
+    @apply min-h-screen bg-parchment;
+  }
+
+  .sidebar {
+    @apply h-screen w-64 bg-forest text-foam flex flex-col
+           border-r border-sage fixed left-0 top-0;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm
+           text-foam/70 hover:text-foam hover:bg-white/10
+           transition-colors duration-200;
+  }
+
+  .nav-link-active {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm
+           text-foam bg-white/15 font-medium;
+  }
+}
+
+
+@layer utilities {
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+}

@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pymongo
+bcrypt
+PyJWT
+python-dotenv
+python-multipart
+pypdf
+python-docx
